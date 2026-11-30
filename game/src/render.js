@@ -419,13 +419,17 @@ export function createRenderer(canvas) {
     ctx.arc(21, -5, 2, 0, Math.PI * 2);
     ctx.fill();
     ctx.restore();
-    // Warning marker when the wolf is closing in.
+    // Warning marker when the wolf is closing in — large, with a dark
+    // outline so it reads at a glance against the night.
     if (wolf.state === 'windup' || wolf.state === 'lunge') {
-      ctx.fillStyle = '#ff3b30';
-      ctx.font = 'bold 26px system-ui, sans-serif';
+      ctx.font = 'bold 36px system-ui, sans-serif';
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
-      ctx.fillText('!', wolf.x, wolf.y - 34);
+      ctx.lineWidth = 5;
+      ctx.strokeStyle = 'rgba(10, 8, 6, 0.85)';
+      ctx.strokeText('!', wolf.x, wolf.y - 40);
+      ctx.fillStyle = '#ff3b30';
+      ctx.fillText('!', wolf.x, wolf.y - 40);
     }
   }
 

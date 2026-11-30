@@ -123,13 +123,16 @@ function runNightAutopilot(world) {
     wolf = world.wolves[0];
     const fire = world.structures.find((s) => s.kind === 'campfire');
     if (wolf) {
-      // Walk toward the wolf until it is close enough to read on screen.
+      // Walk toward the wolf until it is well inside the lantern light
+      // (radius 110), so it reads clearly against the night darkness —
+      // breaking at windup range (~115) left it just outside the light.
       const d = Math.hypot(wolf.x - world.player.x, wolf.y - world.player.y);
-      if (d > 130) {
+      if (d > 90) {
         moveToward(world, wolf.x, wolf.y, inp);
       } else {
         world.player.facing = Math.atan2(wolf.y - world.player.y, wolf.x - world.player.x);
-        if (wolf.state === 'windup' || wolf.state === 'lunge' || d < 110) break;
+        if ((wolf.state === 'windup' || wolf.state === 'lunge') && d < 100) break;
+        if (d < 70) break; // Safety valve: very close, draw anyway.
       }
     } else if (fire) {
       // Wait by the campfire light while the wolf stalks in.
